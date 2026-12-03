@@ -1,5 +1,6 @@
 -- Motor utilizado: SQL Server (SSMS)
--- Checkpoint: Script SQL de Ingeniería de Datos
+-- Módulo 3, Checkpoint: Script SQL de Ingeniería de Datos
+-- Actualizado en el Módulo 5: se agrega la tabla regiones para segmentar a los clientes
 -- Base de datos: Ventas_Tech_DB
 -- Autor: Darío Villar
 
@@ -18,6 +19,7 @@ GO
 DROP TABLE IF EXISTS ventas;
 DROP TABLE IF EXISTS productos;
 DROP TABLE IF EXISTS clientes;
+DROP TABLE IF EXISTS regiones;
 DROP TABLE IF EXISTS categorias;
 GO
 
@@ -31,12 +33,20 @@ CREATE TABLE categorias (
     descripcion      VARCHAR(200)
 );
 
+CREATE TABLE regiones (
+    id_region     INT         PRIMARY KEY,
+    nombre_region VARCHAR(50) NOT NULL
+);
+
 CREATE TABLE clientes (
     id_cliente     INT          PRIMARY KEY,
     nombre         VARCHAR(100) NOT NULL,
     email          VARCHAR(100) UNIQUE,
     ciudad         VARCHAR(50),
-    fecha_registro DATE         NOT NULL
+    fecha_registro DATE         NOT NULL,
+    id_region      INT,
+    CONSTRAINT fk_clientes_regiones
+        FOREIGN KEY (id_region) REFERENCES regiones (id_region)
 );
 
 CREATE TABLE productos (
@@ -74,12 +84,24 @@ INSERT INTO categorias (id_categoria, nombre_categoria, descripcion) VALUES
   (3, 'Audio',          'Auriculares y parlantes'),
   (4, 'Almacenamiento', 'Discos y memorias');
 
+INSERT INTO regiones (id_region, nombre_region) VALUES
+  (1, 'AMBA'),
+  (2, 'Centro'),
+  (3, 'Cuyo'),
+  (4, 'Noroeste');
+
 INSERT INTO clientes (id_cliente, nombre, email, ciudad, fecha_registro) VALUES
   (1, 'María López',  'maria@mail.com',  'Buenos Aires', '2024-01-05'),
   (2, 'Carlos Ruiz',  'carlos@mail.com', 'Córdoba',      '2024-01-10'),
   (3, 'Ana Gómez',    'ana@mail.com',    'Rosario',      '2024-02-01'),
   (4, 'Pedro Sanz',   'pedro@mail.com',  'Mendoza',      '2024-02-15'),
   (5, 'Laura Torres', 'laura@mail.com',  'Tucumán',      '2024-03-01');
+
+-- Región de cada cliente según su ciudad (agregado en el Módulo 5)
+UPDATE clientes SET id_region = 1 WHERE id_cliente = 1;        -- Buenos Aires
+UPDATE clientes SET id_region = 2 WHERE id_cliente IN (2, 3);  -- Córdoba y Rosario
+UPDATE clientes SET id_region = 3 WHERE id_cliente = 4;        -- Mendoza
+UPDATE clientes SET id_region = 4 WHERE id_cliente = 5;        -- Tucumán
 
 INSERT INTO productos (id_producto, nombre_producto, id_categoria, precio, stock, activo) VALUES
   (1, 'Laptop Pro 15',      1, 1200.00, 15, 1),
@@ -106,6 +128,7 @@ GO
 -- === SECCIÓN 4: VALIDACIÓN ===
 
 SELECT * FROM categorias;   -- esperado: 4 filas
+SELECT * FROM regiones;     -- esperado: 4 filas
 SELECT * FROM clientes;     -- esperado: 5 filas
 SELECT * FROM productos;    -- esperado: 6 filas
 SELECT * FROM ventas;       -- esperado: 10 filas

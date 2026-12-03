@@ -1,5 +1,5 @@
 -- Motor utilizado: SQL Server (SSMS)
--- Pre-entrega 4: Consultas SQL de negocio
+-- Módulo 4, Pre-entrega: Consultas SQL de negocio
 -- Base de datos: Ventas_Tech_DB (creada en el Módulo 3)
 -- Autor: Darío Villar
 

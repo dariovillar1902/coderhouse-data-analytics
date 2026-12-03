@@ -68,10 +68,13 @@ ORDER BY total_facturado DESC;
 
 
 -- === HALLAZGOS ===
--- 1. El producto 1 factura 3.600 de un total de 6.444, el 56% de la facturación de marzo.
---    Junto con el producto 3 (1.350) suman el 77%, y son los únicos que quedan por encima
---    del promedio por producto (1.074). Los dos son de la categoría Computación.
--- 2. El producto 2 es el que más unidades vende (13), pero es el que menos factura dentro
---    del top 5 (364). Vender más unidades no significa facturar más.
--- 3. Los 5 clientes hicieron 2 pedidos cada uno, así que todos son recurrentes. Los clientes
---    1 y 5 concentran el 74% de lo facturado (2.640 y 2.100).
+-- 1. El producto 1 (Laptop Pro 15) genera 3.600 de un total de 6.444, el 56% de la facturación
+--    de marzo, y junto con el producto 3 (Monitor 4K 27) llega al 77%. Son los únicos por encima
+--    del promedio por producto (1.074). Conviene cuidar su stock: un faltante de estos dos
+--    productos afectaría casi toda la facturación.
+-- 2. El producto 2 (Mouse Inalámbrico) es el que más unidades vende (13), pero el que menos
+--    factura dentro del top 5 (364). Se puede aprovechar su rotación ofreciéndolo en combos
+--    con productos de mayor precio.
+-- 3. Los 5 clientes hicieron 2 pedidos cada uno, pero los clientes 1 y 5 concentran el 74% de
+--    lo facturado (2.640 y 2.100). Conviene darles atención prioritaria y sumar clientes nuevos
+--    para depender menos de ellos.

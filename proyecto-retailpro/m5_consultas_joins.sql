@@ -1,6 +1,7 @@
 -- Motor utilizado: SQL Server (SSMS)
 -- Módulo 5, Pre-entrega: Consultas con JOINs para el proyecto
--- Base de datos: Ventas_Tech_DB (script ventas_tech_db.sql, actualizado con la tabla regiones)
+-- Base de datos: Ventas_Tech_DB
+-- Antes de correr este archivo: ventas_tech_db.sql (Módulo 3) y m5_regiones.sql (Módulo 5)
 -- Autor: Darío Villar
 
 USE Ventas_Tech_DB;

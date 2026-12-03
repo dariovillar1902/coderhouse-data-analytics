@@ -1,4 +1,4 @@
-﻿-- Motor utilizado: SQL Server (SSMS)
+-- Motor utilizado: SQL Server (SSMS)
 -- Checkpoint: Script SQL de Ingeniería de Datos
 -- Base de datos: Ventas_Tech_DB
 -- Autor: Darío Villar

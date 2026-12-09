@@ -1,0 +1,30 @@
+// Tabla _Medidas, Villar_Dario_Checkpoint2.pbix
+
+Total Ventas = SUM(Fact_Ventas[total_venta])
+
+Ventas Online =
+CALCULATE(
+    [Total Ventas],
+    Fact_Ventas[canal] = "Online"
+)
+
+Ventas YTD =
+TOTALYTD(
+    [Total Ventas],
+    Dim_Fechas[Date]
+)
+
+Ventas LY =
+CALCULATE(
+    [Total Ventas],
+    SAMEPERIODLASTYEAR(Dim_Fechas[Date])
+)
+
+% Crecimiento Anual =
+VAR VentasActual = [Total Ventas]
+VAR VentasAnterior = [Ventas LY]
+RETURN
+    DIVIDE(
+        VentasActual - VentasAnterior,
+        VentasAnterior
+    )

@@ -36,6 +36,12 @@ let
     // Los reemplazos condicionales (con each) dejan las columnas sin tipo, así que se vuelve
     // a fijar precio como decimal y categoria como texto antes de cargar.
     Tipos_Reasignados = Table.TransformColumnTypes(Categoria_Nula_Completada, {
-        {"precio", type number}, {"categoria", type text}})
+        {"precio", type number}, {"categoria", type text}}),
+
+    // Se trae id_categoria desde Dim_Categorias para poder relacionar las dos tablas por su
+    // clave numérica (1:N) en lugar de usar el nombre de la categoría como clave.
+    Merge_Con_Categorias = Table.NestedJoin(Tipos_Reasignados, {"categoria"}, Dim_Categorias, {"nombre_categoria"}, "Dim_Categorias", JoinKind.LeftOuter),
+    Id_Categoria_Agregado = Table.ExpandTableColumn(Merge_Con_Categorias, "Dim_Categorias", {"id_categoria"}, {"id_categoria"}),
+    Tipo_Id_Categoria = Table.TransformColumnTypes(Id_Categoria_Agregado, {{"id_categoria", Int64.Type}})
 in
-    Tipos_Reasignados
+    Tipo_Id_Categoria

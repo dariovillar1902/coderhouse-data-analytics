@@ -9,5 +9,6 @@ Entregas del curso de Data Analytics de Darío Villar. Todos los archivos del pr
 | 5 | `m5_regiones.sql` | Agrega la tabla regiones y la región de cada cliente |
 | 5 | `m5_consultas_joins.sql` | Consultas con JOIN y UNION ALL |
 | 6 | `m6_pipeline_etl/Pipeline_ETL_Villar_Dario.pbix` | Pipeline ETL en Power BI (código M de cada consulta en la misma carpeta) |
+| 8 | `m8_modelo_dax/Villar_Dario_Checkpoint2.pbix` | Modelo con relaciones 1:N, Dim_Fechas y medidas DAX (`medidas.dax`) |
 
 Orden de ejecución: `ventas_tech_db.sql`, `m4_consultas_negocio.sql`, `m5_regiones.sql` y `m5_consultas_joins.sql`.
